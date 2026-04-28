@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Self-Service Portal – Mockup</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #ffffff; --bg2: #f5f5f3; --bg3: #efefec;
+    --text: #1a1a18; --text2: #6b6b67; --text3: #9a9a95;
+    --border: rgba(0,0,0,0.12); --border2: rgba(0,0,0,0.22);
+    --radius: 8px; --radius-lg: 12px;
+    --green: #1D9E75; --green-light: #E1F5EE; --green-dark: #0F6E56;
+    --amber-light: #FAEEDA; --amber-dark: #854F0B;
+    --blue-light: #E6F1FB; --blue-dark: #185FA5;
+    --purple-light: #EEEDFE; --purple-dark: #3C3489;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg3); color: var(--text); min-height: 100vh; }
+  .shell { max-width: 860px; margin: 32px auto; background: var(--bg); border-radius: 16px; overflow: hidden; border: 0.5px solid var(--border); }
+
+  /* Nav */
+  .nav { display:flex; align-items:center; justify-content:space-between; padding:12px 20px; border-bottom:0.5px solid var(--border); background:var(--bg); }
+  .nav-logo { font-size:15px; font-weight:500; display:flex; align-items:center; gap:8px; }
+  .nav-logo .dot { width:8px; height:8px; border-radius:50%; background:var(--green); }
+  .avatar { width:30px; height:30px; border-radius:50%; background:var(--blue-light); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:500; color:var(--blue-dark); }
+
+  /* Tabs */
+  .tabs { display:flex; gap:4px; padding:12px 20px 0; border-bottom:0.5px solid var(--border); background:var(--bg); overflow-x:auto; }
+  .tab { padding:8px 14px; font-size:13px; cursor:pointer; border-radius:6px 6px 0 0; color:var(--text2); border:0.5px solid transparent; border-bottom:none; white-space:nowrap; transition:all .15s; }
+  .tab.active { background:var(--bg); border-color:var(--border); color:var(--text); font-weight:500; margin-bottom:-0.5px; }
+  .tab:hover:not(.active) { background:var(--bg2); }
+
+  /* Content */
+  .content { padding:20px; display:none; }
+  .content.active { display:block; }
+
+  /* Greeting */
+  .greeting { margin-bottom:20px; }
+  .greeting h1 { font-size:18px; font-weight:500; }
+  .greeting p { font-size:13px; color:var(--text2); margin-top:3px; }
+
+  /* Quick grid */
+  .quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:20px; }
+  @media(max-width:600px){ .quick-grid { grid-template-columns:1fr 1fr; } }
+  .qcard { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:14px; cursor:pointer; transition:border-color .15s, transform .1s; }
+  .qcard:hover { border-color:var(--border2); transform:translateY(-1px); }
+  .qcard .icon-circle { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:18px; margin-bottom:10px; }
+  .qcard h3 { font-size:13px; font-weight:500; margin-bottom:2px; }
+  .qcard p { font-size:11px; color:var(--text2); }
+  .badge { display:inline-block; font-size:10px; padding:2px 7px; border-radius:10px; margin-top:6px; font-weight:500; }
+  .badge-green { background:var(--green-light); color:var(--green-dark); }
+  .badge-amber { background:var(--amber-light); color:var(--amber-dark); }
+  .badge-blue { background:var(--blue-light); color:var(--blue-dark); }
+  .badge-purple { background:var(--purple-light); color:var(--purple-dark); }
+
+  /* Row2 */
+  .row2 { display:grid; grid-template-columns:2fr 1fr; gap:10px; }
+  @media(max-width:600px){ .row2 { grid-template-columns:1fr; } }
+  .card { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:16px; }
+  .card h2 { font-size:14px; font-weight:500; margin-bottom:12px; }
+  .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:16px; }
+  .stat { background:var(--bg2); border-radius:var(--radius); padding:10px; text-align:center; }
+  .stat .num { font-size:22px; font-weight:500; }
+  .stat .lbl { font-size:11px; color:var(--text2); margin-top:2px; }
+  .list-item { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:0.5px solid var(--border); font-size:13px; }
+  .list-item:first-child { border-top:none; }
+  .status-dot { width:6px; height:6px; border-radius:50%; display:inline-block; margin-right:6px; }
+  .dot-green { background:var(--green); }
+  .dot-amber { background:#EF9F27; }
+  .btn-sm { font-size:12px; padding:4px 10px; border:0.5px solid var(--border2); border-radius:var(--radius); cursor:pointer; background:transparent; color:var(--text); }
+  .btn-sm:hover { background:var(--bg2); }
+  .news-item { padding:8px 0; border-top:0.5px solid var(--border); font-size:13px; }
+  .news-item:first-child { border-top:none; padding-top:0; }
+  .news-item .date { font-size:11px; color:var(--text3); margin-top:2px; }
+
+  /* Mobile */
+  .mobile-wrap { display:flex; gap:20px; align-items:flex-start; }
+  @media(max-width:600px){ .mobile-wrap { flex-direction:column; } }
+  .mobile-frame-outer { background:var(--bg2); border-radius:var(--radius-lg); padding:16px; display:flex; flex-direction:column; align-items:center; flex-shrink:0; }
+  .phone { width:240px; border:0.5px solid var(--border); border-radius:22px; overflow:hidden; background:var(--bg); }
+  .phone-top { padding:12px 16px 8px; border-bottom:0.5px solid var(--border); text-align:center; }
+  .phone-top p { font-size:11px; color:var(--text2); }
+  .phone-top h3 { font-size:14px; font-weight:500; margin-top:2px; }
+  .phone-hero { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:12px; }
+  .phone-btn { border-radius:10px; padding:14px 8px; text-align:center; cursor:pointer; }
+  .phone-btn .pb-icon { font-size:20px; display:block; margin-bottom:4px; }
+  .phone-btn .pb-lbl { font-size:11px; font-weight:500; }
+  .phone-btn.g { background:var(--green-light); } .phone-btn.g .pb-lbl { color:var(--green-dark); }
+  .phone-btn.a { background:var(--amber-light); } .phone-btn.a .pb-lbl { color:var(--amber-dark); }
+  .phone-btn.b { background:var(--blue-light); } .phone-btn.b .pb-lbl { color:var(--blue-dark); }
+  .phone-btn.n { background:var(--bg2); } .phone-btn.n .pb-lbl { color:var(--text2); }
+  .phone-quick { padding:0 12px 12px; }
+  .pq-row { display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-top:0.5px solid var(--border); font-size:12px; }
+  .pq-row span { color:var(--text3); font-size:16px; }
+  .mobile-explain { flex:1; }
+  .mobile-explain h2 { font-size:15px; font-weight:500; margin-bottom:12px; }
+  .explain-row { display:flex; align-items:flex-start; gap:10px; margin-bottom:12px; }
+  .explain-num { width:22px; height:22px; border-radius:50%; background:var(--green-light); color:var(--green-dark); font-size:11px; font-weight:500; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:1px; }
+  .explain-row p { font-size:13px; color:var(--text2); line-height:1.6; }
+  .explain-row strong { color:var(--text); font-weight:500; }
+  .info-box { padding:12px; background:var(--bg2); border-radius:var(--radius); margin-top:8px; }
+  .info-box p { font-size:12px; color:var(--text2); line-height:1.7; }
+
+  /* Email */
+  .email-frame { background:var(--bg2); border-radius:var(--radius-lg); padding:20px; }
+  .email-card { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; max-width:560px; margin:0 auto; }
+  .email-header { background:var(--green-dark); padding:24px; text-align:center; }
+  .email-header h2 { color:#9FE1CB; font-size:18px; font-weight:500; margin-bottom:4px; }
+  .email-header p { color:#5DCAA5; font-size:13px; }
+  .email-body { padding:24px; }
+  .email-body p { font-size:14px; color:var(--text2); line-height:1.7; margin-bottom:12px; }
+  .email-body .salutation { font-size:15px; color:var(--text); }
+  .highlights { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0; }
+  @media(max-width:500px){ .highlights { grid-template-columns:1fr; } }
+  .hl-box { background:var(--green-light); border-radius:var(--radius); padding:12px; }
+  .hl-box .hl-icon { font-size:18px; margin-bottom:4px; }
+  .hl-box strong { font-size:13px; font-weight:500; color:#085041; display:block; }
+  .hl-box span { font-size:12px; color:var(--green-dark); }
+  .email-cta { text-align:center; margin:20px 0; }
+  .email-cta a { background:var(--green); color:var(--green-light); padding:12px 28px; border-radius:8px; font-size:14px; font-weight:500; text-decoration:none; display:inline-block; }
+  .email-footer { padding:14px 24px; border-top:0.5px solid var(--border); background:var(--bg2); }
+  .email-footer p { font-size:12px; color:var(--text3); text-align:center; }
+
+  /* Bot */
+  .bot-wrap { display:flex; gap:16px; }
+  @media(max-width:600px){ .bot-wrap { flex-direction:column; } }
+  .bot-chat { flex:1; background:var(--bg2); border-radius:var(--radius-lg); padding:16px; }
+  .bot-header { display:flex; align-items:center; gap:10px; margin-bottom:16px; padding-bottom:12px; border-bottom:0.5px solid var(--border); }
+  .bot-avatar { width:36px; height:36px; border-radius:50%; background:var(--green-light); display:flex; align-items:center; justify-content:center; font-size:18px; }
+  .bot-header h3 { font-size:14px; font-weight:500; }
+  .bot-header p { font-size:12px; color:var(--green); }
+  .msg { margin-bottom:10px; max-width:85%; }
+  .msg.user { margin-left:auto; text-align:right; }
+  .bubble { display:inline-block; padding:9px 13px; border-radius:12px; font-size:13px; line-height:1.5; text-align:left; }
+  .bubble-bot { background:var(--bg); border:0.5px solid var(--border); border-radius:4px 12px 12px 12px; color:var(--text); }
+  .bubble-user { background:var(--green); color:#E1F5EE; border-radius:12px 12px 4px 12px; }
+  .sender { font-size:11px; color:var(--text3); margin-bottom:3px; }
+  .msg.user .sender { text-align:right; }
+  .bot-options { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .bot-opt { font-size:12px; padding:5px 10px; border:0.5px solid var(--green); border-radius:20px; color:var(--green-dark); cursor:pointer; background:transparent; }
+  .bot-opt:hover { background:var(--green-light); }
+  .bot-info { flex:0 0 200px; display:flex; flex-direction:column; gap:10px; }
+  .bot-info-card { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:14px; }
+  .bot-info-card h4 { font-size:11px; font-weight:500; color:var(--text2); margin-bottom:8px; text-transform:uppercase; letter-spacing:.05em; }
+  .bot-info-card li { font-size:12px; color:var(--text2); margin-bottom:5px; list-style:none; padding-left:12px; position:relative; }
+  .bot-info-card li::before { content:"–"; position:absolute; left:0; color:var(--text3); }
+  .bot-info-card.green-card { background:var(--green-light); border-color:#9FE1CB; }
+  .bot-info-card.green-card h4 { color:#085041; }
+  .bot-info-card.green-card p { font-size:12px; color:var(--green-dark); line-height:1.6; }
+
+  /* Checkpoint */
+  .check-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:500px){ .check-grid { grid-template-columns:1fr; } }
+  .check-card { background:var(--bg); border:0.5px solid var(--border); border-radius:var(--radius-lg); padding:16px; }
+  .check-card .check-icon { font-size:22px; margin-bottom:8px; }
+  .check-card h3 { font-size:13px; font-weight:500; margin-bottom:6px; }
+  .check-card p { font-size:12px; color:var(--text2); line-height:1.6; }
+  .result-badge { display:inline-block; font-size:11px; padding:3px 9px; border-radius:10px; margin-top:8px; font-weight:500; }
+  .result-ok { background:var(--green-light); color:var(--green-dark); }
+  .result-warn { background:var(--amber-light); color:var(--amber-dark); }
+
+  /* Section heading */
+  .section-head { margin-bottom:16px; }
+  .section-head h2 { font-size:16px; font-weight:500; margin-bottom:3px; }
+  .section-head p { font-size:13px; color:var(--text2); }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- Nav -->
+  <div class="nav">
+    <div class="nav-logo"><div class="dot"></div> MitarbeiterPortal</div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:12px;color:var(--text2)">Guten Morgen,</span>
+      <div class="avatar">SK</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="showTab('portal')">Startseite</div>
+    <div class="tab" onclick="showTab('mobile')">Mobile First</div>
+    <div class="tab" onclick="showTab('mail')">Ankündigungs-Mail</div>
+    <div class="tab" onclick="showTab('bot')">KI-Chatbot</div>
+    <div class="tab" onclick="showTab('check')">Checkpoint</div>
+  </div>
+
+  <!-- STARTSEITE -->
+  <div id="portal" class="content active">
+    <div class="greeting">
+      <h1>Willkommen zurück, Sandra!</h1>
+      <p>Mittwoch, 28. April 2026 · 14 Tage Urlaub verfügbar · Keine offenen Aufgaben</p>
+    </div>
+    <div class="quick-grid">
+      <div class="qcard">
+        <div class="icon-circle" style="background:var(--green-light)">🌴</div>
+        <h3>Urlaub beantragen</h3>
+        <p>1-Klick-Antrag direkt einreichen</p>
+        <span class="badge badge-green">14 Tage frei</span>
+      </div>
+      <div class="qcard">
+        <div class="icon-circle" style="background:var(--amber-light)">🤒</div>
+        <h3>Krankmeldung</h3>
+        <p>AU hochladen &amp; melden</p>
+        <span class="badge badge-amber">Direkt einreichen</span>
+      </div>
+      <div class="qcard">
+        <div class="icon-circle" style="background:var(--blue-light)">📄</div>
+        <h3>Gehaltsabrechnungen</h3>
+        <p>Alle Dokumente als PDF</p>
+        <span class="badge badge-blue">April verfügbar</span>
+      </div>
+      <div class="qcard">
+        <div class="icon-circle" style="background:var(--purple-light)">✏️</div>
+        <h3>Stammdaten ändern</h3>
+        <p>Adresse, Bankdaten, Kontakt</p>
+        <span class="badge badge-purple">Selbst bearbeiten</span>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="card">
+        <h2>Meine Übersicht</h2>
+        <div class="stat-row">
+          <div class="stat"><div class="num">14</div><div class="lbl">Urlaubstage frei</div></div>
+          <div class="stat"><div class="num">3</div><div class="lbl">Anträge offen</div></div>
+          <div class="stat"><div class="num">2</div><div class="lbl">Dokumente neu</div></div>
+        </div>
+        <div class="list-item"><span><span class="status-dot dot-green"></span>Urlaubsantrag 12.–16. Mai</span><button class="btn-sm">Genehmigt</button></div>
+        <div class="list-item"><span><span class="status-dot dot-amber"></span>Stammdatenänderung</span><button class="btn-sm">In Bearbeitung</button></div>
+        <div class="list-item"><span><span class="status-dot dot-green"></span>Gehaltsabr. April 2026</span><button class="btn-sm">Herunterladen</button></div>
+      </div>
+      <div class="card">
+        <h2>HR-Neuigkeiten</h2>
+        <div class="news-item"><div>Neue Arbeitszeitregelung ab Juni</div><div class="date">25. Apr 2026</div></div>
+        <div class="news-item"><div>Benefit-Update: Jobticket jetzt inklusive</div><div class="date">20. Apr 2026</div></div>
+        <div class="news-item"><div>Entwicklungsgespräche: Termine buchen</div><div class="date">15. Apr 2026</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOBILE -->
+  <div id="mobile" class="content">
+    <div class="mobile-wrap">
+      <div>
+        <div class="mobile-frame-outer">
+          <p style="font-size:11px;color:var(--text3);margin-bottom:10px;text-align:center">Mobile-Ansicht (375px)</p>
+          <div class="phone">
+            <div class="phone-top">
+              <p>MitarbeiterPortal</p>
+              <h3>Hallo, Sandra! 👋</h3>
+            </div>
+            <div class="phone-hero">
+              <div class="phone-btn g"><span class="pb-icon">🌴</span><span class="pb-lbl">Urlaub beantragen</span></div>
+              <div class="phone-btn a"><span class="pb-icon">🤒</span><span class="pb-lbl">Krank melden</span></div>
+              <div class="phone-btn b"><span class="pb-icon">📄</span><span class="pb-lbl">Gehaltsnachweis</span></div>
+              <div class="phone-btn n"><span class="pb-icon">✏️</span><span class="pb-lbl">Meine Daten</span></div>
+            </div>
+            <div class="phone-quick">
+              <div style="font-size:11px;font-weight:500;color:var(--text2);margin-bottom:6px;padding-top:4px;border-top:0.5px solid var(--border)">Zuletzt</div>
+              <div class="pq-row">Urlaubsantrag · Genehmigt <span>›</span></div>
+              <div class="pq-row">Abrechnung April <span>›</span></div>
+              <div class="pq-row">KI-Assistent starten <span>›</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-explain">
+        <h2>Top 3 Funktionen auf dem Smartphone</h2>
+        <div class="explain-row">
+          <div class="explain-num">1</div>
+          <p><strong>Krank melden &amp; AU einreichen</strong><br>Der häufigste Akutfall – muss in unter 30 Sekunden erledigt sein. Kamerazugriff zum Foto-Upload direkt im ersten Schritt.</p>
+        </div>
+        <div class="explain-row">
+          <div class="explain-num">2</div>
+          <p><strong>Urlaub beantragen</strong><br>Kalender-Widget als native Datumsauswahl, Restanzeige sofort sichtbar, Push-Benachrichtigung bei Genehmigung.</p>
+        </div>
+        <div class="explain-row">
+          <div class="explain-num">3</div>
+          <p><strong>Gehaltsnachweis herunterladen</strong><br>Häufig mobil gebraucht (Wohnungssuche, Behörden). PDF direkt in die Galerie oder "Teilen"-Funktion.</p>
+        </div>
+        <div class="info-box">
+          <p><strong style="color:var(--text);font-weight:500">Layout-Anpassungen:</strong> Aus dem 4-Spalten-Desktop-Grid wird ein 2×2-Kachel-Grid. Navigation wandert in eine untere Tab-Bar. Alles mit dem Daumen erreichbar (Thumb Zone). Keine Hover-States – nur Tap-Feedback.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIL -->
+  <div id="mail" class="content">
+    <div class="email-frame">
+      <div class="email-card">
+        <div class="email-header">
+          <h2>Ihr neues HR-Self-Service-Portal ist da!</h2>
+          <p>Ab sofort: HR-Aufgaben in Minuten, nicht Tagen</p>
+        </div>
+        <div class="email-body">
+          <p class="salutation">Liebe Kolleginnen und Kollegen,</p>
+          <p>ab <strong style="color:var(--text);font-weight:500">Montag, dem 5. Mai 2026</strong> steht euch unser neues HR-Self-Service-Portal zur Verfügung. Was das für euch bedeutet? Ganz einfach: Schluss mit langen E-Mail-Ketten und Wartezeiten. Ihr habt jetzt die Kontrolle.</p>
+          <div class="highlights">
+            <div class="hl-box"><div class="hl-icon">🌴</div><strong>Urlaub in 60 Sekunden</strong><span>Antrag stellen, Status verfolgen – alles selbst</span></div>
+            <div class="hl-box"><div class="hl-icon">🤒</div><strong>Krankmeldung sofort</strong><span>AU-Foto hochladen, fertig – auch mobil</span></div>
+            <div class="hl-box"><div class="hl-icon">📄</div><strong>Dokumente auf Knopfdruck</strong><span>Gehaltsabrechnungen &amp; Bescheinigungen als PDF</span></div>
+            <div class="hl-box"><div class="hl-icon">✏️</div><strong>Daten selbst aktuell halten</strong><span>Adresse, IBAN, Kontaktdaten – jederzeit ändern</span></div>
+          </div>
+          <p>Unser KI-Assistent hilft euch rund um die Uhr bei Fragen, und falls ihr mal nicht weiterkommt, findet ihr im Portal ausführliche Anleitungen. Die HR-Abteilung bleibt natürlich euer Ansprechpartner für komplexe Themen – aber die Alltagsdinge erledigt ihr jetzt einfach selbst.</p>
+          <p>Die Zugangsdaten entsprechen euren bestehenden Unternehmens-Credentials. Kein neues Passwort, keine Installation.</p>
+          <div class="email-cta"><a href="#">Jetzt zum Portal →</a></div>
+          <p style="font-size:13px">Bei technischen Problemen am ersten Tag steht euch unser IT-Helpdesk unter <strong style="color:var(--text);font-weight:500">helpdesk@firma.de</strong> zur Verfügung.</p>
+          <p style="font-size:13px">Herzliche Grüße<br><strong style="color:var(--text);font-weight:500">Euer People &amp; Culture Team</strong></p>
+        </div>
+        <div class="email-footer">
+          <p>Diese E-Mail wurde vom People &amp; Culture Team versandt · Firma GmbH</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOT -->
+  <div id="bot" class="content">
+    <div class="bot-wrap">
+      <div style="flex:1">
+        <div class="bot-chat">
+          <div class="bot-header">
+            <div class="bot-avatar">🤖</div>
+            <div><h3>HR-Assistent</h3><p>Online · antwortet sofort</p></div>
+          </div>
+          <div class="msg bot">
+            <div class="sender">HR-Assistent</div>
+            <div class="bubble bubble-bot">Hallo Sandra! Ich bin dein HR-Assistent. Wie kann ich dir heute helfen?</div>
+            <div class="bot-options">
+              <button class="bot-opt">Krank melden</button>
+              <button class="bot-opt">Urlaub beantragen</button>
+              <button class="bot-opt">Abrechnung</button>
+              <button class="bot-opt">Stammdaten</button>
+            </div>
+          </div>
+          <div class="msg user">
+            <div class="sender">Sandra</div>
+            <div class="bubble bubble-user">Ich bin heute krank. Was muss ich tun?</div>
+          </div>
+          <div class="msg bot">
+            <div class="sender">HR-Assistent</div>
+            <div class="bubble bubble-bot">Kein Problem, ich helfe dir! Für eine Krankmeldung brauchst du:<br><br>1. Melde dich als erstes bei deiner Führungskraft (per Nachricht reicht).<br>2. Öffne im Portal → "Krankmeldung einreichen".<br>3. Gib Start-Datum und voraussichtliche Dauer an.<br><br>Bist du schon beim Arzt gewesen oder planst du das noch?</div>
+          </div>
+          <div class="msg user">
+            <div class="sender">Sandra</div>
+            <div class="bubble bubble-user">Ich habe eine Krankschreibung (AU) vom Arzt. Wie reiche ich die ein?</div>
+          </div>
+          <div class="msg bot">
+            <div class="sender">HR-Assistent</div>
+            <div class="bubble bubble-bot">Sehr gut – eine AU-Bescheinigung musst du ab dem 1. Krankheitstag einreichen.<br><br><strong style="font-weight:500">Option A (empfohlen):</strong> Foto der AU mit deinem Smartphone direkt im Portal hochladen. Dauert ca. 30 Sekunden.<br><br><strong style="font-weight:500">Option B:</strong> Digitale AU von deiner Arztpraxis wird automatisch übertragen – frag dort nach "eAU".<br><br>Soll ich den Upload-Assistenten jetzt für dich öffnen?</div>
+            <div class="bot-options"><button class="bot-opt">Ja, AU hochladen</button><button class="bot-opt">Noch eine Frage</button></div>
+          </div>
+          <div class="msg user">
+            <div class="sender">Sandra</div>
+            <div class="bubble bubble-user">Wie lange muss ich die AU einreichen – gibt es eine Frist?</div>
+          </div>
+          <div class="msg bot">
+            <div class="sender">HR-Assistent</div>
+            <div class="bubble bubble-bot">Gute Frage! Laut unserer internen Regelung gilt:<br><br>• Ab dem <strong style="font-weight:500">1. Krankheitstag</strong>: AU-Einreichung erforderlich.<br>• Frist: Spätestens am <strong style="font-weight:500">nächsten Arbeitstag nach Ausstellung</strong> hochladen.<br><br>Du hast also noch bis morgen Zeit. Noch etwas, womit ich helfen kann?</div>
+            <div class="bot-options"><button class="bot-opt">AU jetzt hochladen</button><button class="bot-opt">Zum Hauptmenü</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="bot-info">
+        <div class="bot-info-card">
+          <h4>Bot-Fähigkeiten</h4>
+          <ul>
+            <li>Krankmeldung führen</li>
+            <li>Urlaub berechnen &amp; beantragen</li>
+            <li>Fragen zu Richtlinien</li>
+            <li>Dokumenten-Upload begleiten</li>
+            <li>Fristen erklären</li>
+            <li>Formulare ausfüllen</li>
+          </ul>
+        </div>
+        <div class="bot-info-card">
+          <h4>Übergabe an HR bei</h4>
+          <ul>
+            <li>Konflikten am Arbeitsplatz</li>
+            <li>Gehaltsverhandlungen</li>
+            <li>Komplexen Rechtsthemen</li>
+            <li>Offboarding-Prozessen</li>
+          </ul>
+        </div>
+        <div class="bot-info-card green-card">
+          <h4>KI-Architektur</h4>
+          <p>Regelbasierter Entscheidungsbaum + LLM für Freitextfragen. HR-Wissen als strukturiertes FAQ hinterlegt. Übergabe an Mensch bei Confidence &lt; 80 %.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKPOINT -->
+  <div id="check" class="content">
+    <div class="section-head">
+      <h2>Kritischer Selbstcheck – Portal-Design</h2>
+      <p>2-Minuten-Review nach dem Entwurf</p>
+    </div>
+    <div class="check-grid">
+      <div class="check-card">
+        <div class="check-icon">🖱️</div>
+        <h3>1-Klick-Erreichbarkeit</h3>
+        <p>Urlaub, Krankmeldung, Gehaltsnachweis und Stammdaten sind auf der Startseite als Kacheln prominent platziert – ein Klick genügt. Keine versteckten Menüs.</p>
+        <span class="result-badge result-ok">Erfüllt</span>
+      </div>
+      <div class="check-card">
+        <div class="check-icon">🔄</div>
+        <h3>Echter Self-Service</h3>
+        <p>Alle Kernprozesse enden im Portal – kein "Bitte schicken Sie uns eine E-Mail". Alles läuft vollständig digital ohne HR-Umweg.</p>
+        <span class="result-badge result-ok">Erfüllt</span>
+      </div>
+      <div class="check-card">
+        <div class="check-icon">📱</div>
+        <h3>Mobile-Tauglichkeit</h3>
+        <p>4-Spalten-Grid bricht auf 2×2-Kacheln um. Daumen-Zone beachtet. Foto-Upload für AU direkt integriert. Tab-Bar ersetzt Top-Navigation.</p>
+        <span class="result-badge result-ok">Erfüllt</span>
+      </div>
+      <div class="check-card">
+        <div class="check-icon">⚠️</div>
+        <h3>Edge Cases im Blick?</h3>
+        <p>Offboarding, Bescheinigungen für Dritte und komplexe Mutterschutz-Fälle sind noch nicht vollständig abgebildet. Gezielter Link zu HR-Kontaktformular ergänzen.</p>
+        <span class="result-badge result-warn">Zu ergänzen</span>
+      </div>
+      <div class="check-card">
+        <div class="check-icon">🤖</div>
+        <h3>KI sinnvoll eingesetzt</h3>
+        <p>Bot führt durch Prozesse, erklärt Fristen, kennt interne Regeln. Klare Übergabe an HR bei komplexen Fällen.</p>
+        <span class="result-badge result-ok">Erfüllt</span>
+      </div>
+      <div class="check-card">
+        <div class="check-icon">📬</div>
+        <h3>Kommunikation &amp; Einführung</h3>
+        <p>Ankündigungs-Mail mit konkretem WIIFM, klarem Go-Live-Datum und IT-Fallback. Vorteile statt Funktionen kommuniziert.</p>
+        <span class="result-badge result-ok">Erfüllt</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function showTab(id) {
+  var tabs = ['portal','mobile','mail','bot','check'];
+  document.querySelectorAll('.tab').forEach(function(t,i){ t.classList.toggle('active', tabs[i]===id); });
+  tabs.forEach(function(t){ document.getElementById(t).classList.toggle('active', t===id); });
+}
+</script>
+</body>
+</html>
